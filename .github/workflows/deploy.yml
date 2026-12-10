@@ -33,7 +33,12 @@ jobs:
         run: npm install
 
       - name: Build website
-        run: npm run build
+        run: |
+          npm run build
+          echo "===== GENERATED HTML ====="
+          head -n 30 _site/index.html
+          echo "===== CSS FILE ====="
+          ls -lah _site/assets/css/
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
