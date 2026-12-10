@@ -1,0 +1,46 @@
+
+media:
+  input: src/uploads
+  output: /uploads
+
+content:
+  - name: events
+    label: Eventos y galerías
+    type: collection
+    path: src/events
+    filename: "{primary}.md"
+    create:
+      label: Crear nuevo evento
+    fields:
+      - name: title
+        label: Nombre del evento
+        type: string
+        required: true
+
+      - name: date
+        label: Fecha
+        type: date
+
+      - name: location
+        label: Lugar
+        type: string
+
+      - name: category
+        label: Categoría
+        type: string
+
+      - name: cover
+        label: Fotografía de portada
+        type: image
+
+      - name: description
+        label: Descripción
+        type: text
+
+      - name: status
+        label: Estado del evento
+        type: string
+
+settings:
+  content:
+    merge: true
