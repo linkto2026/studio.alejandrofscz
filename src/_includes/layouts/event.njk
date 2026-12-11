@@ -1,0 +1,85 @@
+
+---
+layout: layouts/base.njk
+---
+
+<section class="gallery-page">
+  <div class="container">
+
+    <a href="{{ '/' | url }}#eventos" class="gallery-back">
+      ← Volver a los eventos
+    </a>
+
+    <div class="gallery-heading">
+      <span class="eyebrow">{{ category | upper }}</span>
+      <h1>{{ title }}</h1>
+
+      <div class="gallery-details">
+        <span>{{ date }}</span>
+        <span>{{ location }}</span>
+        <span>{{ status }}</span>
+      </div>
+
+      <p>{{ description }}</p>
+    </div>
+
+    {% if cover %}
+    <div class="gallery-cover">
+      <img src="{{ cover | url }}" alt="{{ title }}">
+    </div>
+    {% endif %}
+
+    <div class="gallery-section-heading">
+      <div>
+        <span class="eyebrow">COLECCIÓN FOTOGRÁFICA</span>
+        <h2>Explora las fotografías</h2>
+      </div>
+      <span>{{ gallery | length }} FOTOGRAFÍAS</span>
+    </div>
+
+    {% if gallery and gallery.length %}
+    <div class="photo-grid">
+
+      {% for photo in gallery %}
+      <button
+        class="gallery-photo"
+        type="button"
+        data-photo="{{ photo | url }}"
+        aria-label="Ampliar fotografía {{ loop.index }}"
+      >
+        <img
+          src="{{ photo | url }}"
+          alt="Fotografía {{ loop.index }} de {{ title }}"
+          loading="lazy"
+        >
+        <span class="photo-number">{{ loop.index }}</span>
+      </button>
+      {% endfor %}
+
+    </div>
+    {% else %}
+    <p class="gallery-empty">
+      Próximamente encontrarás fotografías de este evento.
+    </p>
+    {% endif %}
+
+  </div>
+</section>
+
+<div class="photo-lightbox" id="photo-lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">
+    ×
+  </button>
+
+  <button class="lightbox-prev" id="lightbox-prev" aria-label="Anterior">
+    ‹
+  </button>
+
+  <img id="lightbox-image" src="" alt="Fotografía ampliada">
+
+  <button class="lightbox-next" id="lightbox-next" aria-label="Siguiente">
+    ›
+  </button>
+
+  <span class="lightbox-counter" id="lightbox-counter"></span>
+</div>
