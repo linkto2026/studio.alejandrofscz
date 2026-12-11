@@ -1,5 +1,6 @@
 
 {
   "tags": ["events"],
-  "permalink": false
+  "layout": "layouts/event.njk",
+  "permalink": "/eventos/{{ page.fileSlug }}/index.html"
 }
