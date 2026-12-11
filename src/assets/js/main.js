@@ -71,3 +71,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterEvents();
 });
+
+/* ==================================
+   VISOR DE FOTOGRAFIAS
+================================== */
+
+const lightbox = document.getElementById("photo-lightbox");
+
+if (lightbox) {
+  const photos = Array.from(
+    document.querySelectorAll(".gallery-photo")
+  );
+
+  const image = document.getElementById("lightbox-image");
+  const closeButton = document.getElementById("lightbox-close");
+  const prevButton = document.getElementById("lightbox-prev");
+  const nextButton = document.getElementById("lightbox-next");
+  const counter = document.getElementById("lightbox-counter");
+
+  let currentIndex = 0;
+
+  function showPhoto(index) {
+    currentIndex = (index + photos.length) % photos.length;
+
+    image.src = photos[currentIndex].dataset.photo;
+    counter.textContent =
+      `${currentIndex + 1} / ${photos.length}`;
+  }
+
+  function openLightbox(index) {
+    showPhoto(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    image.src = "";
+    document.body.style.overflow = "";
+  }
+
+  photos.forEach((photo, index) => {
+    photo.addEventListener("click", () => {
+      openLightbox(index);
+    });
+  });
+
+  closeButton.addEventListener("click", closeLightbox);
+
+  prevButton.addEventListener("click", () => {
+    showPhoto(currentIndex - 1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    showPhoto(currentIndex + 1);
+  });
+
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (lightbox.hidden) return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+    if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+  });
+}
+
