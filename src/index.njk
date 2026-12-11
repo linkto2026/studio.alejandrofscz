@@ -70,43 +70,52 @@ title: Fotografía y eventos
 
     <div class="events-grid" id="events-grid">
 
-      {% for event in collections.events | reverse %}
+      
+{% for event in collections.events | reverse %}
 
-      <article class="event-card"
-        data-category="{{ event.data.category | lower }}"
-        data-search="{{ event.data.title }} {{ event.data.location }} {{ event.data.category }} {{ event.data.date }}">
+<article class="event-card"
+  data-category="{{ event.data.category | lower }}"
+  data-search="{{ event.data.title }} {{ event.data.location }} {{ event.data.category }} {{ event.data.date }}">
 
-        <div class="event-image event-image-placeholder">
-          <span class="event-status">
-            {{ event.data.status }}
-          </span>
-        </div>
+  <a href="{{ event.url | url }}" class="event-image">
+    {% if event.data.cover %}
+    <img
+      src="{{ event.data.cover | url }}"
+      alt="{{ event.data.title }}"
+      loading="lazy"
+    >
+    {% endif %}
 
-        <div class="event-info">
-          <span class="event-category">
-            {{ event.data.category | upper }}
-          </span>
+    <span class="event-status">
+      {{ event.data.status }}
+    </span>
+  </a>
 
-          <h3>{{ event.data.title }}</h3>
+  <div class="event-info">
+    <span class="event-category">
+      {{ event.data.category | upper }}
+    </span>
 
-          <div class="event-meta">
-            <span>{{ event.data.location }}</span>
-            <span>{{ event.data.date }}</span>
-          </div>
+    <h3>
+      <a href="{{ event.url | url }}">{{ event.data.title }}</a>
+    </h3>
 
-          <p>{{ event.data.description }}</p>
-        </div>
+    <div class="event-meta">
+      <span>{{ event.data.location }}</span>
+      <span>{{ event.data.date }}</span>
+    </div>
 
-      </article>
+    <p>{{ event.data.description }}</p>
+  </div>
 
-      {% else %}
+</article>
 
-      <div class="empty-results">
-        <h3>Todavía no hay eventos</h3>
-        <p>Pronto encontrarás nuevas galerías fotográficas.</p>
-      </div>
+{% else %}
 
-      {% endfor %}
+<p>Todavía no hay eventos publicados.</p>
+
+{% endfor %}
+
 
     </div>
 
