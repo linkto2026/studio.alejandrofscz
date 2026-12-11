@@ -1,4 +1,8 @@
 
+---
+layout: layouts/base.njk
+title: Fotografía y eventos
+---
 
 <section class="hero">
   <div class="container hero-content">
@@ -40,7 +44,9 @@
         <p>Encuentra tu evento y descubre sus fotografías.</p>
       </div>
 
-      <span class="event-total" id="event-total">03 GALERÍAS</span>
+      <span class="event-total" id="event-total">
+        {{ collections.events | length }} GALERÍAS
+      </span>
     </div>
 
     <div class="catalog-controls">
@@ -64,71 +70,43 @@
 
     <div class="events-grid" id="events-grid">
 
-      <article class="event-card"
-        data-category="deportes"
-        data-search="torneo de fútbol santa cruz campeonato deporte">
-
-        <a href="#" class="event-image">
-          <img
-            src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85"
-            alt="Partido de fútbol"
-          >
-          <span class="event-status">PRÓXIMAMENTE</span>
-        </a>
-
-        <div class="event-info">
-          <span class="event-category">DEPORTES</span>
-          <h3>Torneo de fútbol</h3>
-          <div class="event-meta">
-            <span>Santa Cruz, Bolivia</span>
-            <span>2026</span>
-          </div>
-        </div>
-      </article>
+      {% for event in collections.events | reverse %}
 
       <article class="event-card"
-        data-category="sociales"
-        data-search="concierto música escenario evento social">
+        data-category="{{ event.data.category | lower }}"
+        data-search="{{ event.data.title }} {{ event.data.location }} {{ event.data.category }} {{ event.data.date }}">
 
-        <a href="#" class="event-image">
-          <img
-            src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=85"
-            alt="Concierto musical"
-          >
-          <span class="event-status">PRÓXIMAMENTE</span>
-        </a>
+        <div class="event-image event-image-placeholder">
+          <span class="event-status">
+            {{ event.data.status }}
+          </span>
+        </div>
 
         <div class="event-info">
-          <span class="event-category">SOCIALES</span>
-          <h3>Concierto musical</h3>
+          <span class="event-category">
+            {{ event.data.category | upper }}
+          </span>
+
+          <h3>{{ event.data.title }}</h3>
+
           <div class="event-meta">
-            <span>Santa Cruz, Bolivia</span>
-            <span>2026</span>
+            <span>{{ event.data.location }}</span>
+            <span>{{ event.data.date }}</span>
           </div>
+
+          <p>{{ event.data.description }}</p>
         </div>
+
       </article>
 
-      <article class="event-card"
-        data-category="otros"
-        data-search="automovilismo rally carrera motores">
+      {% else %}
 
-        <a href="#" class="event-image">
-          <img
-            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85"
-            alt="Automóvil deportivo"
-          >
-          <span class="event-status">PRÓXIMAMENTE</span>
-        </a>
+      <div class="empty-results">
+        <h3>Todavía no hay eventos</h3>
+        <p>Pronto encontrarás nuevas galerías fotográficas.</p>
+      </div>
 
-        <div class="event-info">
-          <span class="event-category">OTROS EVENTOS</span>
-          <h3>Evento automovilístico</h3>
-          <div class="event-meta">
-            <span>Santa Cruz, Bolivia</span>
-            <span>2026</span>
-          </div>
-        </div>
-      </article>
+      {% endfor %}
 
     </div>
 
