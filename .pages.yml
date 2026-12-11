@@ -27,11 +27,25 @@ content:
 
       - name: category
         label: Categoría
-        type: string
+        type: select
+        options:
+          values:
+            - Deportes
+            - Sociales
+            - Automovilismo
+            - Otros
 
       - name: cover
         label: Fotografía de portada
         type: image
+
+      - name: gallery
+        label: Fotografías de la galería
+        type: image
+        options:
+          multiple:
+            max: 100
+          unique: true
 
       - name: description
         label: Descripción
@@ -39,7 +53,12 @@ content:
 
       - name: status
         label: Estado del evento
-        type: string
+        type: select
+        options:
+          values:
+            - Próximamente
+            - Disponible
+            - Finalizado
 
 settings:
   content:
