@@ -48,11 +48,11 @@ layout: layouts/base.njk
         aria-label="Ampliar fotografía {{ loop.index }}"
       >
         <img
-          src="{{ photo | url }}"
-          alt="Fotografía {{ loop.index }} de {{ title }}"
-          loading="lazy"
-        >
-        <span class="photo-number">{{ loop.index }}</span>
+  src="{{ photo | url }}"
+  alt="Fotografía {{ loop.index }} de {{ title }}"
+  loading="lazy"
+      >
+      <span class="photo-watermark">studio.alejandrofscz</span>
       </button>
       {% endfor %}
 
