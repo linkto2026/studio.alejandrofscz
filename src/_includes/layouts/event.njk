@@ -44,22 +44,47 @@
 
       {% for photo in gallery %}
 
-      <button
-        class="gallery-photo"
-        type="button"
-        data-photo="{{ photo | url }}"
-        aria-label="Ampliar fotografía {{ loop.index }}"
-      >
-        <img
-          src="{{ photo | url }}"
-          alt="Fotografía {{ loop.index }} de {{ title }}"
-          loading="lazy"
-        >
+      <article class="gallery-photo">
 
-        <span class="photo-watermark">
-          studio.alejandrofscz
-        </span>
-      </button>
+        <div
+          class="photo-view"
+          data-photo="{{ photo | url }}"
+          role="button"
+          tabindex="0"
+          aria-label="Ampliar fotografía {{ loop.index }}"
+        >
+          <img
+            src="{{ photo | url }}"
+            alt="Fotografía {{ loop.index }} de {{ title }}"
+            loading="lazy"
+          >
+
+          <span class="photo-watermark">
+            studio.alejandrofscz
+          </span>
+
+          <span class="photo-number">{{ loop.index }}</span>
+        </div>
+
+        <div class="photo-purchase">
+          <div class="photo-price">
+            <span>Fotografía {{ loop.index }}</span>
+            <strong>Bs {{ price }}</strong>
+          </div>
+
+          <button
+            class="photo-select"
+            type="button"
+            data-photo="{{ photo | url }}"
+            data-event="{{ title }}"
+            data-price="{{ price }}"
+            data-number="{{ loop.index }}"
+          >
+            Seleccionar
+          </button>
+        </div>
+
+      </article>
 
       {% endfor %}
 
@@ -72,6 +97,44 @@
     </p>
 
     {% endif %}
+
+    <section class="shopping-cart" id="shopping-cart">
+
+      <div class="cart-heading">
+        <div>
+          <span class="eyebrow">TU PEDIDO</span>
+          <h2>Mi selección</h2>
+          <p id="cart-count">0 fotografías seleccionadas</p>
+        </div>
+
+        <span class="cart-icon">▣</span>
+      </div>
+
+      <div id="cart-items" class="cart-items">
+        <p class="cart-empty">
+          Todavía no seleccionaste fotografías.
+        </p>
+      </div>
+
+      <div class="cart-summary">
+        <span>Total de tu selección</span>
+        <strong id="cart-total">Bs 0</strong>
+      </div>
+
+      <button
+        type="button"
+        id="clear-cart"
+        class="cart-clear"
+      >
+        Vaciar selección
+      </button>
+
+      <p class="cart-note">
+        Tu selección se conserva en este navegador.
+        Próximamente podrás enviar tu pedido directamente por WhatsApp.
+      </p>
+
+    </section>
 
   </div>
 </section>
