@@ -46,6 +46,12 @@ content:
           multiple:
             max: 100
           unique: true
+ 
+      - name: price
+        label: Precio por fotografía (Bs)
+        type: number
+        required: true
+
 
       - name: description
         label: Descripción
