@@ -9,6 +9,7 @@ gallery:
   - /uploads/_MG_4363.JPG
   - /uploads/_MG_4433.JPG
   - /uploads/_MG_4466.JPG
+price: 20
 description: Galeria fotografica de prueba
 status: Disponible
 ---
