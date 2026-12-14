@@ -36,7 +36,9 @@
   </header>
 
   <main>
+    {% block content %}
     {{ content | safe }}
+  {% endblock %}
   </main>
 
   <footer class="site-footer" id="contacto">
