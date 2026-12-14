@@ -1,7 +1,7 @@
 
----
-layout: layouts/base.njk
----
+{% extends "layouts/base.njk" %}
+
+{% block content %}
 
 <section class="gallery-page">
   <div class="container">
@@ -19,7 +19,7 @@ layout: layouts/base.njk
         <span>{{ location }}</span>
         <span>{{ status }}</span>
         <span>Bs {{ price }} por fotografía</span>
-    </div>
+      </div>
 
       <p>{{ description }}</p>
     </div>
@@ -39,9 +39,11 @@ layout: layouts/base.njk
     </div>
 
     {% if gallery and gallery.length %}
+
     <div class="photo-grid">
 
       {% for photo in gallery %}
+
       <button
         class="gallery-photo"
         type="button"
@@ -49,25 +51,33 @@ layout: layouts/base.njk
         aria-label="Ampliar fotografía {{ loop.index }}"
       >
         <img
-  src="{{ photo | url }}"
-  alt="Fotografía {{ loop.index }} de {{ title }}"
-  loading="lazy"
-      >
-      <span class="photo-watermark">studio.alejandrofscz</span>
+          src="{{ photo | url }}"
+          alt="Fotografía {{ loop.index }} de {{ title }}"
+          loading="lazy"
+        >
+
+        <span class="photo-watermark">
+          studio.alejandrofscz
+        </span>
       </button>
+
       {% endfor %}
 
     </div>
+
     {% else %}
+
     <p class="gallery-empty">
       Próximamente encontrarás fotografías de este evento.
     </p>
+
     {% endif %}
 
   </div>
 </section>
 
 <div class="photo-lightbox" id="photo-lightbox" hidden>
+
   <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">
     ×
   </button>
@@ -83,4 +93,7 @@ layout: layouts/base.njk
   </button>
 
   <span class="lightbox-counter" id="lightbox-counter"></span>
+
 </div>
+
+{% endblock %}
