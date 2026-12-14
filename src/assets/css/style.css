@@ -874,3 +874,36 @@ img {
   pointer-events: none;
   user-select: none;
 }
+
+/* MARCA DE AGUA */
+
+.gallery-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-photo img {
+  position: relative;
+  z-index: 1;
+}
+
+.photo-watermark {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(13px, 2vw, 20px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(0, 0, 0, 0.6);
+
+  pointer-events: none;
+  user-select: none;
+}
